@@ -1,0 +1,526 @@
+{
+    "@@locale": "en",
+    "serverUrlLabel": "Server URL",
+    "@serverUrlLabel": {
+        "description": "Label for the server URL input field"
+    },
+    "usernameLabel": "Username",
+    "@usernameLabel": {
+        "description": "Label for the username input field"
+    },
+    "passwordLabel": "Password",
+    "@passwordLabel": {
+        "description": "Label for the password input field"
+    },
+    "hello": "Hello {username}",
+    "@hello": {
+        "description": "Hello text with parameter: username",
+        "placeholders": {
+            "username": {
+                "type": "String",
+                "example": "Bob"
+            }
+        }
+    },
+    "library": "Library",
+    "@library": {
+        "description": "Button that opens the library; library page title until its name loads"
+    },
+    "login": "Login",
+    "@login": {
+        "description": "Login button"
+    },
+    "logout": "Logout",
+    "@logout": {
+        "description": "Logout button and its confirm action"
+    },
+    "continueListening": "Continue Listening",
+    "@continueListening": {
+        "description": "Heading of the shelf of books in progress"
+    },
+    "refresh": "Refresh",
+    "@refresh": {
+        "description": "Reloads the library page"
+    },
+    "errorLoadingData": "Error loading data",
+    "@errorLoadingData": {
+        "description": "A list or the library could not be loaded"
+    },
+    "controls": "Controls",
+    "@controls": {
+        "description": "Title of the player controls page"
+    },
+    "localListening": "Local Listening",
+    "@localListening": {
+        "description": "Heading of the download section on the controls page"
+    },
+    "invalidUrl": "Enter a full URL, e.g. https://abs.example.com",
+    "@invalidUrl": {
+        "description": "Login: URL missing scheme or host"
+    },
+    "wrongCredentials": "Wrong username or password.",
+    "@wrongCredentials": {
+        "description": "Login: 401"
+    },
+    "serverError": "Server error (HTTP {code}). Check the URL.",
+    "@serverError": {
+        "description": "Login: non-200, non-401 response",
+        "placeholders": {
+            "code": {
+                "type": "int",
+                "example": "502"
+            }
+        }
+    },
+    "serverTimeout": "The server did not respond.",
+    "@serverTimeout": {
+        "description": "Request timed out"
+    },
+    "cannotReachServer": "Can't reach the server.",
+    "@cannotReachServer": {
+        "description": "Network error"
+    },
+    "fillAllFields": "Fill in all fields.",
+    "@fillAllFields": {
+        "description": "Login: empty field"
+    },
+    "noLibraries": "No book libraries on this server.",
+    "@noLibraries": {
+        "description": "No book library found"
+    },
+    "sessionExpired": "Session expired. Log in again.",
+    "@sessionExpired": {
+        "description": "Token rejected by server"
+    },
+    "noUsableToken": "The server sent no usable login token.",
+    "@noUsableToken": {
+        "description": "Login: the response held neither an access token nor a legacy token"
+    },
+    "logoutConfirm": "Log out? Downloaded books are removed.",
+    "@logoutConfirm": {
+        "description": "Logout confirmation"
+    },
+    "cancel": "Cancel",
+    "@cancel": {
+        "description": "Cancel action"
+    },
+    "nothingInProgress": "Nothing in progress.",
+    "@nothingInProgress": {
+        "description": "Empty Continue Listening shelf"
+    },
+    "allBooks": "All books",
+    "@allBooks": {
+        "description": "Opens the full library list"
+    },
+    "bookCount": "{count, plural, =1{1 book} other{{count} books}}",
+    "@bookCount": {
+        "description": "Number of books in the library",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "653"
+            }
+        }
+    },
+    "offlineSavedList": "Offline. Showing the saved list. Tap to retry.",
+    "@offlineSavedList": {
+        "description": "Shown when cached data is displayed"
+    },
+    "search": "Search",
+    "@search": {
+        "description": "Opens library search, and the search page title"
+    },
+    "searchLabel": "Title",
+    "@searchLabel": {
+        "description": "Search field label: what the search matches"
+    },
+    "noMatches": "No matches.",
+    "@noMatches": {
+        "description": "Library search found nothing"
+    },
+    "sortByTitle": "By title",
+    "@sortByTitle": {
+        "description": "Library list sort toggle: sorted A to Z by title (tap to change)"
+    },
+    "sortByAdded": "Newest first",
+    "@sortByAdded": {
+        "description": "Library list sort toggle: most recently added first (tap to change)"
+    },
+    "download": "Download",
+    "@download": {
+        "description": "Download the book for offline listening"
+    },
+    "downloadDone": "Audiobook downloaded.",
+    "@downloadDone": {
+        "description": "Download finished"
+    },
+    "downloadFailed": "Download failed. Tap download to resume.",
+    "@downloadFailed": {
+        "description": "Download failed"
+    },
+    "downloadNoSpace": "Not enough storage on the watch.",
+    "@downloadNoSpace": {
+        "description": "Download failed: disk full"
+    },
+    "cancelDownload": "Cancel download",
+    "@cancelDownload": {
+        "description": "Stop the running download"
+    },
+    "downloadCanceled": "Download canceled.",
+    "@downloadCanceled": {
+        "description": "The user stopped the download"
+    },
+    "deleteDownload": "Delete download",
+    "@deleteDownload": {
+        "description": "Delete downloaded files"
+    },
+    "deleteDownloadConfirm": "Delete the downloaded book from the watch?",
+    "@deleteDownloadConfirm": {
+        "description": "Confirm deleting a download"
+    },
+    "volumeUp": "Volume up",
+    "@volumeUp": {
+        "description": "Increase volume"
+    },
+    "volumeDown": "Volume down",
+    "@volumeDown": {
+        "description": "Decrease volume"
+    },
+    "crownVolume": "Crown volume",
+    "@crownVolume": {
+        "description": "Controls page heading: how fast turning the crown changes the volume"
+    },
+    "crownVolumeOff": "Off",
+    "@crownVolumeOff": {
+        "description": "Controls page: turning the crown does not change the volume"
+    },
+    "crownVolumeOn": "On",
+    "@crownVolumeOn": {
+        "description": "Controls page: turning the crown changes the volume"
+    },
+    "crownVolumeBigTurn": "Big turn",
+    "@crownVolumeBigTurn": {
+        "description": "Controls page: the crown changes the volume only after a large turn"
+    },
+    "crownVolumeMode": "Crown volume {mode}, tap to change",
+    "@crownVolumeMode": {
+        "description": "Spoken crown volume mode, e.g. Crown volume Off",
+        "placeholders": {
+            "mode": {
+                "type": "String"
+            }
+        }
+    },
+    "crownVolumeSlower": "Slower crown volume",
+    "@crownVolumeSlower": {
+        "description": "Controls page: make the crown change the volume more slowly"
+    },
+    "crownVolumeFaster": "Faster crown volume",
+    "@crownVolumeFaster": {
+        "description": "Controls page: make the crown change the volume faster"
+    },
+    "crownVolumeSpeed": "Crown volume speed {level} of {count}",
+    "@crownVolumeSpeed": {
+        "description": "Spoken crown volume speed, e.g. 3 of 5",
+        "placeholders": {
+            "level": {
+                "type": "int"
+            },
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "couldNotStartPlayback": "Could not start playback.",
+    "@couldNotStartPlayback": {
+        "description": "Player failed to start (offline and not downloaded, or server error)"
+    },
+    "playingOffline": "Offline: playing the downloaded book. Progress syncs later.",
+    "@playingOffline": {
+        "description": "Player started without the server"
+    },
+    "previousChapter": "Previous chapter",
+    "@previousChapter": {
+        "description": "Player button tooltip"
+    },
+    "nextChapter": "Next chapter",
+    "@nextChapter": {
+        "description": "Player button tooltip"
+    },
+    "back10": "Back 10 seconds",
+    "@back10": {
+        "description": "Player button tooltip"
+    },
+    "forward10": "Forward 10 seconds",
+    "@forward10": {
+        "description": "Player button tooltip"
+    },
+    "play": "Play",
+    "@play": {
+        "description": "Player button tooltip"
+    },
+    "pause": "Pause",
+    "@pause": {
+        "description": "Player button tooltip"
+    },
+    "timeLeftLabel": "{time} left in chapter",
+    "@timeLeftLabel": {
+        "description": "Screen reader label for the time left. {time} is a spoken duration of one or more units (\"1 minute\", \"2 hours 5 minutes\"): keep the wording independent of its number, e.g. with a colon",
+        "placeholders": {
+            "time": {
+                "type": "String",
+                "example": "1 hour 5 minutes"
+            }
+        }
+    },
+    "allPodcasts": "All podcasts",
+    "@allPodcasts": {
+        "description": "Opens the full list of a podcast library"
+    },
+    "podcastCount": "{count, plural, =1{1 podcast} other{{count} podcasts}}",
+    "@podcastCount": {
+        "description": "Number of podcasts in the library",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "12"
+            }
+        }
+    },
+    "libraries": "Libraries",
+    "@libraries": {
+        "description": "Opens the list of libraries to switch to"
+    },
+    "noEpisodes": "No episodes.",
+    "@noEpisodes": {
+        "description": "A podcast without episodes"
+    },
+    "speed": "Speed",
+    "@speed": {
+        "description": "Playback speed section"
+    },
+    "slower": "Slower",
+    "@slower": {
+        "description": "Decrease playback speed"
+    },
+    "faster": "Faster",
+    "@faster": {
+        "description": "Increase playback speed"
+    },
+    "sleepTimer": "Sleep timer",
+    "@sleepTimer": {
+        "description": "Pauses playback after a while; tap cycles 15/30/45/60 min/off"
+    },
+    "sleepTimerOff": "Off",
+    "@sleepTimerOff": {
+        "description": "Sleep timer not set"
+    },
+    "downloads": "Downloads",
+    "@downloads": {
+        "description": "List of books downloaded to the watch"
+    },
+    "noDownloads": "Nothing downloaded.",
+    "@noDownloads": {
+        "description": "Empty downloads list"
+    },
+    "finished": "Finished",
+    "@finished": {
+        "description": "An episode listened to the end"
+    },
+    "playbackError": "Playback error. Tap play to retry.",
+    "@playbackError": {
+        "description": "Toast when playback stops with an error (e.g. network loss)"
+    },
+    "audioPlaybackChannel": "Audio playback",
+    "@audioPlaybackChannel": {
+        "description": "Name of the media notification channel, shown in the Android notification settings"
+    },
+    "hoursCount": "{count, plural, =1{1 hour} other{{count} hours}}",
+    "@hoursCount": {
+        "description": "A number of hours, read out by screen readers as part of a duration (e.g. \"1 hour 5 minutes\")",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "2"
+            }
+        }
+    },
+    "minutesCount": "{count, plural, =1{1 minute} other{{count} minutes}}",
+    "@minutesCount": {
+        "description": "A number of minutes, read out by screen readers as part of a duration",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "5"
+            }
+        }
+    },
+    "secondsCount": "{count, plural, =1{1 second} other{{count} seconds}}",
+    "@secondsCount": {
+        "description": "A number of seconds, read out by screen readers as part of a duration",
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "30"
+            }
+        }
+    },
+    "loading": "Loading",
+    "@loading": {
+        "description": "Screen reader label for a spinner while something loads"
+    },
+    "volumeLevel": "Volume {percent}%",
+    "@volumeLevel": {
+        "description": "Screen reader label for the volume level on the controls page",
+        "placeholders": {
+            "percent": {
+                "type": "int",
+                "example": "50"
+            }
+        }
+    },
+    "ssoLogin": "Login with SSO",
+    "@ssoLogin": {
+        "description": "Login page: button that starts single sign-on (SSO) login"
+    },
+    "ssoCodeLabel": "Code",
+    "@ssoCodeLabel": {
+        "description": "SSO login: label of the field for a one-time code from an authenticator app"
+    },
+    "ssoWrongCode": "Wrong code.",
+    "@ssoWrongCode": {
+        "description": "SSO login: the one-time code was wrong"
+    },
+    "ssoConsent": "Allow {app} to use your account?",
+    "@ssoConsent": {
+        "description": "SSO login: the sign-in service asks to allow the app",
+        "placeholders": {
+            "app": {
+                "type": "String",
+                "example": "Audiobookshelf"
+            }
+        }
+    },
+    "ssoAllow": "Allow",
+    "@ssoAllow": {
+        "description": "SSO login: button that allows the app on the consent screen"
+    },
+    "ssoNotEnabled": "This server has no SSO login.",
+    "@ssoNotEnabled": {
+        "description": "SSO login: the server has no single sign-on"
+    },
+    "ssoRedirectNotAllowed": "Ask the server admin to allow {uri} under Allowed Mobile Redirect URIs.",
+    "@ssoRedirectNotAllowed": {
+        "description": "SSO login: the server does not allow the app yet; \"Allowed Mobile Redirect URIs\" is the server setting name and stays in English",
+        "placeholders": {
+            "uri": {
+                "type": "String",
+                "example": "abswear://oauth"
+            }
+        }
+    },
+    "ssoUnsupported": "This sign-in can't be done on the watch yet.",
+    "@ssoUnsupported": {
+        "description": "SSO login: the sign-in service asks for something the watch cannot do (passkey, captcha)"
+    },
+    "ssoAccessDenied": "The sign-in service denied access.",
+    "@ssoAccessDenied": {
+        "description": "SSO login: the sign-in service refused access"
+    },
+    "ssoNoAccount": "No Audiobookshelf account for this user.",
+    "@ssoNoAccount": {
+        "description": "SSO login worked but the server has no account for this user"
+    },
+    "ssoFailed": "SSO login failed. Try again.",
+    "@ssoFailed": {
+        "description": "SSO login failed for another reason"
+    },
+    "next": "Next",
+    "@next": {
+        "description": "Login: button after the server URL that checks how the server lets users log in"
+    },
+    "passwordLogin": "Login with password",
+    "@passwordLogin": {
+        "description": "Login: chooses logging in with the server username and password (when the server also offers SSO)"
+    },
+    "back": "Back",
+    "@back": {
+        "description": "Login: back to the previous login screen"
+    },
+    "emailLabel": "Email",
+    "@emailLabel": {
+        "description": "Label for an email address input field"
+    },
+    "ssoWaitApprove": "Approve the sign-in on your other device.",
+    "@ssoWaitApprove": {
+        "description": "SSO login: waiting while the user approves the sign-in on another device (for example a push notification on their phone)"
+    },
+    "ssoWaitCode": "On another device, enter this code: {code}",
+    "@ssoWaitCode": {
+        "description": "SSO login: the user enters this code on another device to approve the sign-in",
+        "placeholders": {
+            "code": {
+                "type": "String",
+                "example": "K7Q2-M9XD"
+            }
+        }
+    },
+    "ssoContinueOnPhone": "Continue on phone",
+    "@ssoContinueOnPhone": {
+        "description": "SSO login: button that finishes the sign-in in the paired phone's browser, shown when the watch cannot do it"
+    },
+    "ssoPhoneWaiting": "Finish signing in on your phone.",
+    "@ssoPhoneWaiting": {
+        "description": "SSO login: waiting while the user finishes signing in on the paired phone"
+    },
+    "ssoPhoneUnavailable": "No phone to continue on. Pair an Android phone, or log in with a password.",
+    "@ssoPhoneUnavailable": {
+        "description": "SSO login: no paired (Android) phone is available to continue on"
+    },
+    "ssoPhoneTimedOut": "Sign-in on the phone didn't finish. Try again.",
+    "@ssoPhoneTimedOut": {
+        "description": "SSO login: the watch stopped waiting for the sign-in on the phone"
+    },
+    "ssoPhoneUnsupported": "This watch can't continue sign-ins on a phone.",
+    "@ssoPhoneUnsupported": {
+        "description": "SSO login: this watch has no way to open sign-ins on the paired phone"
+    },
+    "ssoPhoneUnavailableNoPassword": "No phone to continue on. Pair an Android phone.",
+    "@ssoPhoneUnavailableNoPassword": {
+        "description": "SSO login: no paired (Android) phone to continue on, on a server without password login"
+    },
+    "cast": "Cast",
+    "@cast": {
+        "description": "Player: button and page title for playing the book on a Chromecast or Google Cast speaker"
+    },
+    "castThisWatch": "This watch",
+    "@castThisWatch": {
+        "description": "Cast page: the choice that stops casting and goes back to playing on the watch"
+    },
+    "castingTo": "Casting to {name}",
+    "@castingTo": {
+        "description": "Player: shown while the book plays on a Cast device; name is the device's name",
+        "placeholders": {
+            "name": {
+                "type": "String",
+                "example": "Living Room speaker"
+            }
+        }
+    },
+    "castUnreachable": "Cast service unreachable",
+    "@castUnreachable": {
+        "description": "Cast: the home computer that does the casting did not answer"
+    },
+    "castRetry": "Retry",
+    "@castRetry": {
+        "description": "Cast page: button that asks for the device list again"
+    },
+    "castNoDevices": "No cast devices found",
+    "@castNoDevices": {
+        "description": "Cast page: the device list is empty"
+    },
+    "castEnded": "Casting ended",
+    "@castEnded": {
+        "description": "Player: the cast stopped by itself (e.g. someone else cast to the device)"
+    }
+}
