@@ -146,5 +146,58 @@ void main() {
       expect(results.single.isPodcast, isTrue);
       expect(results.single.author, 'Host');
     });
+
+    Map<String, Object> written(String id, String title, int addedAt) => {
+      ...item(id, title)['libraryItem']! as Map<String, Object>,
+      'addedAt': addedAt,
+    };
+
+    http.Response byAuthor(Uri url, http.Response Function() author) =>
+        url.path == '/api/authors/au_1'
+        ? author()
+        : http.Response(
+            jsonEncode({
+              'book': [item('li_1', 'The Best of Greg Egan')],
+              'authors': [
+                {'id': 'au_1', 'name': 'Greg Egan'},
+              ],
+            }),
+            200,
+          );
+
+    test("adds a matching author's other books, newest first", () async {
+      answer = (url) => byAuthor(
+        url,
+        () => http.Response(
+          jsonEncode({
+            'libraryItems': [
+              written('li_1', 'The Best of Greg Egan', 3),
+              written('li_2', 'Diaspora', 1),
+              written('li_3', 'Phoresis', 9),
+            ],
+          }),
+          200,
+        ),
+      );
+
+      final results = await http.runWithClient(
+        () => searchLibrary('http://abs.test', 't', 'lib1', 'egan'),
+        () => client,
+      );
+
+      expect(results.map((b) => b.id), ['li_1', 'li_3', 'li_2']);
+      expect(requests.last.queryParameters, {'include': 'items'});
+    });
+
+    test("keeps the title matches when an author can't be loaded", () async {
+      answer = (url) => byAuthor(url, () => http.Response('', 404));
+
+      final results = await http.runWithClient(
+        () => searchLibrary('http://abs.test', 't', 'lib1', 'egan'),
+        () => client,
+      );
+
+      expect(results.single.id, 'li_1');
+    });
   });
 }

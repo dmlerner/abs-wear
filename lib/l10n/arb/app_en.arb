@@ -130,7 +130,7 @@
     "@search": {
         "description": "Opens library search, and the search page title"
     },
-    "searchLabel": "Title",
+    "searchLabel": "Title or author",
     "@searchLabel": {
         "description": "Search field label: what the search matches"
     },

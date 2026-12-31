@@ -17,6 +17,7 @@ import 'package:abs_wear/login/data/sso/phone_auth.dart';
 import 'package:abs_wear/login/data/sso/sso_login.dart';
 import 'package:abs_wear/player/darts/booksync.dart';
 import 'package:abs_wear/player/darts/player_prefs.dart';
+import 'package:abs_wear/player/darts/remote_link.dart';
 import 'package:abs_wear/player/player.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -176,6 +177,7 @@ class LoginPageState extends State<LoginPage> {
       return;
     }
     AuthSession.instance.start(savedServerUrl, savedToken, savedRefresh);
+    RemoteLink.instance.ensureStarted(); // idle remote device (ABSW-t54bwj)
     var libraryId = savedDefaultLibraryId ?? '';
     if (libraryId.isEmpty) {
       // Older installs could save a token without a library; resolve one
@@ -334,6 +336,7 @@ class LoginPageState extends State<LoginPage> {
       await prefs.remove(_pendingLogoutKey);
     }
     AuthSession.instance.start(url, token, tokens.refresh);
+    RemoteLink.instance.ensureStarted(); // idle remote device (ABSW-t54bwj)
     await prefs.setString('serverUrl', url);
     await prefs.setString('username', username);
     await prefs.setString(AuthSession.accessKey, token);

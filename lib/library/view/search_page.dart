@@ -45,8 +45,8 @@ Future<LibraryResult?> openShelfBook(
   );
 }
 
-/// Finds books (or podcasts) by title with the server's library search.
-/// The field opens the watch keyboard, which also offers voice input.
+/// Finds books (or podcasts) by title or author with the server's library
+/// search. The field opens the watch keyboard, which also offers voice input.
 class SearchPage extends StatefulWidget {
   const SearchPage({
     required this.serverUrl,

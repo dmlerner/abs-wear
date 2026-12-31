@@ -44,6 +44,7 @@ void main() {
   late http.Client client;
 
   setUp(() {
+    noRemoteLink();
     root = Directory.systemTemp.createTempSync('abs_a11y_test');
     Directory('${root.path}/docs').createSync();
     PathProviderPlatform.instance = FakePathProvider(root.path);

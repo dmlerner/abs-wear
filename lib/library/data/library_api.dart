@@ -113,7 +113,8 @@ Future<List<LibraryInfo>> fetchLibraries(String serverUrl, String token) async {
 }
 
 /// Books (or podcasts) in a library whose title matches [query], from the
-/// server's library search.
+/// server's library search, then the other books by authors whose name
+/// matches (booksync, todo 9979: "Egan" only found "The Best of Greg Egan").
 Future<List<ShelfBook>> searchLibrary(
   String serverUrl,
   String token,
@@ -129,12 +130,43 @@ Future<List<ShelfBook>> searchLibrary(
           )
           as Map<String, dynamic>;
   final matches = (json['book'] ?? json['podcast'] ?? const <Object>[]) as List;
+  final authors = (json['authors'] as List? ?? const <Object>[])
+      .cast<Map<String, dynamic>>()
+      .take(3); // One request each.
+  final byAuthor = await Future.wait([
+    for (final author in authors)
+      _authorItems(serverUrl, token, author['id'] as String),
+  ]);
   final seen = <String>{};
   return [
     for (final match in matches.cast<Map<String, dynamic>>())
       if (match['libraryItem'] case final Map<String, dynamic> item)
         if (seen.add(item['id'] as String)) ShelfBook.fromJson(item),
+    for (final item in byAuthor.expand((items) => items))
+      if (seen.add(item['id'] as String)) ShelfBook.fromJson(item),
   ];
+}
+
+/// An author's books, newest in the library first. Empty when they can't be
+/// loaded, so the title matches still show.
+Future<List<Map<String, dynamic>>> _authorItems(
+  String serverUrl,
+  String token,
+  String authorId,
+) async {
+  try {
+    final json =
+        await getJson('$serverUrl/api/authors/$authorId?include=items', token)
+            as Map<String, dynamic>;
+    num added(Map<String, dynamic> item) => item['addedAt'] as num? ?? 0;
+    return (json['libraryItems'] as List? ?? const <Object>[])
+        .cast<Map<String, dynamic>>()
+        .toList()
+      ..sort((a, b) => added(b).compareTo(added(a)));
+  } on Object catch (e) {
+    debugPrint('Could not load books of author $authorId: $e');
+    return const [];
+  }
 }
 
 /// Why a library page closed itself, for the login page to act on.

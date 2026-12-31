@@ -491,6 +491,14 @@ class RemoteLink {
   void bindController(AudioPlayerController controller) =>
       bind(ControllerTarget(controller));
 
+  /// App launch / login (ABSW-t54bwj): starts the idle device without a
+  /// book ever being opened. Also creates the link, which is lazy, so its
+  /// visibility and ambient listeners exist.
+  void ensureStarted() {
+    AppVisibility.instance.ensureInitialized();
+    _onTargetChanged();
+  }
+
   /// The 60 s sync tick: starts a poll when the link is idle (cellular's
   /// one poll, or a retry after the backoff ran out).
   void syncTick() {

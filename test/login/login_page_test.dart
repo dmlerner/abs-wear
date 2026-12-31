@@ -42,6 +42,7 @@ void main() {
   late http.Client client;
 
   setUp(() {
+    noRemoteLink();
     root = Directory.systemTemp.createTempSync('abs_login_test');
     PathProviderPlatform.instance = _FakePathProvider(root.path);
     requests = [];

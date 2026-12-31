@@ -5,6 +5,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:abs_wear/login/data/auth_session.dart';
 import 'package:abs_wear/player/darts/booksync.dart';
 import 'package:abs_wear/player/darts/remote_link.dart';
 import 'package:flutter/foundation.dart';
@@ -198,6 +199,22 @@ void main() {
         return reply(n++);
       });
     }
+
+    test('ensureStarted polls as the idle device with no book (ABSW-t54bwj)',
+        () async {
+      AuthSession.instance.start('http://s', 'tok', null);
+      addTearDown(AuthSession.instance.clear);
+      final link = make(
+        scripted((n) {
+          AuthSession.instance.clear(); // ends the loop
+          return ok([]);
+        }),
+      );
+      link.ensureStarted();
+      await link.loop;
+      expect(bodies, hasLength(1));
+      expect((bodies.first['device'] as Map)['id'], 'abswear-test');
+    });
 
     test('sends the device and state, runs commands, acks them', () async {
       t

@@ -47,6 +47,9 @@
 >   streams only the missing ones straight from the server, if each missing file
 >   can be streamed directly (mp3/flac/ogg/...). Otherwise the whole book streams,
 >   as upstream does. Offline, a partial book still needs the full download (as upstream).
+> - **Search finds authors too** (todo 9979, 1.2.0+41): after the title matches come
+>   the other books by matching authors (up to 3), newest in the library first. Upstream
+>   dropped the author matches in the server's reply.
 > - **Free-space check** before a download: refused ("no space") unless the rest of
 >   the book plus 1 GB fits.
 > - **Streaming badge** on the player: an amber "Stream Wi-Fi / LTE / BT" (BT = the
