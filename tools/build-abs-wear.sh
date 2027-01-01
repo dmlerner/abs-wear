@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Build the booksync abs_wear fork outside Drive (build output must not sync).
 # Usage: tools/build-abs-wear.sh [armv7|x64|all]   (default armv7 = the Pixel Watch, 32-bit)
-# Output: /zfs/booksync/apks/abs_wear-fork/abs_wear-booksync-<ver>-<abi>.apk
+# Built on the NVMe, never on /zfs: building there wakes the HDDs.
+# Output: ~/.local/share/booksync/apks/abs_wear-fork/abs_wear-booksync-<ver>-<abi>.apk
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="$HERE"
-WORK=/zfs/booksync/build/abs_wear-fork
-OUT=/zfs/booksync/apks/abs_wear-fork
+WORK="$HOME/.local/share/booksync/build/abs_wear-fork"
+OUT="$HOME/.local/share/booksync/apks/abs_wear-fork"
 FLUTTER="$HOME/.local/share/flutter-sdk/flutter/bin/flutter"   # pinned 3.47.9 = upstream CI
 export ANDROID_HOME="$HOME/Android/Sdk" ANDROID_SDK_ROOT="$HOME/Android/Sdk"
 case "${1:-armv7}" in
@@ -20,7 +21,7 @@ rsync -a --delete --exclude build/ --exclude .dart_tool/ --exclude android/.grad
   --exclude android/local.properties --filter='P build/' --filter='P .dart_tool/' \
   --filter='P android/.gradle/' --filter='P android/local.properties' "$SRC/" "$WORK/"
 # The tsnet bridge AAR (tools/build-tsbridge.sh), kept out of Drive.
-AAR=/zfs/booksync/build/tsbridge/tsbridge.aar
+AAR="$HOME/.local/share/booksync/build/tsbridge/tsbridge.aar"
 [ -f "$AAR" ] || "$HERE/tools/build-tsbridge.sh"
 mkdir -p "$WORK/android/app/libs" && cp "$AAR" "$WORK/android/app/libs/"
 cd "$WORK"

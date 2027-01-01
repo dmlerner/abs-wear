@@ -297,7 +297,7 @@
 > marked `booksync` in `audio_player.dart` and `player_view.dart`. Tests:
 > `test/player/booksync_test.dart`. Upstream's sync tests pin the old cadence and
 > turn the guard off in their `setUp`. Build: `../tools/build-abs-wear.sh`
-> (Flutter 3.47.9, builds in `/zfs/booksync/build`, APKs in `/zfs/booksync/apks/abs_wear-fork/`).
+> (Flutter 3.47.9, builds in `~/.local/share/booksync/build`, APKs in `~/.local/share/booksync/apks/abs_wear-fork/`).
 
 ![ABS Wear][abs_wear_header]
 
